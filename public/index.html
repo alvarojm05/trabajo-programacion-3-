@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediTurnos — Sistema de Turnos Médicos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════ AUTH SCREEN ═══════════════════ -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-brand">
+      <span class="brand-icon">✦</span>
+      <h1 class="brand-name">MediTurnos</h1>
+      <p class="brand-sub">Sistema de Turnos Médicos</p>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="form-login" class="auth-card">
+      <h2>Iniciar sesión</h2>
+      <div id="login-error" class="msg-error hidden"></div>
+      <label>Email
+        <input type="email" id="login-email" placeholder="usuario@mail.com" />
+      </label>
+      <label>Contraseña
+        <input type="password" id="login-pass" placeholder="••••••••" />
+      </label>
+      <button class="btn-primary" onclick="doLogin()">Entrar</button>
+      <p class="auth-switch">¿No tenés cuenta? <a onclick="showRegister()">Registrate</a></p>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="form-register" class="auth-card hidden">
+      <h2>Crear cuenta</h2>
+      <div id="register-error" class="msg-error hidden"></div>
+      <div id="register-ok" class="msg-ok hidden"></div>
+      <label>Nombre completo
+        <input type="text" id="reg-nombre" placeholder="Juan Pérez" />
+      </label>
+      <label>Email
+        <input type="email" id="reg-email" placeholder="juan@mail.com" />
+      </label>
+      <label>Contraseña
+        <input type="password" id="reg-pass" placeholder="Mínimo 6 caracteres" />
+      </label>
+      <label>DNI
+        <input type="text" id="reg-dni" placeholder="30111222" />
+      </label>
+      <label>Obra social (opcional)
+        <input type="text" id="reg-obra" placeholder="OSDE, Swiss Medical..." />
+      </label>
+      <label>Teléfono (opcional)
+        <input type="text" id="reg-tel" placeholder="381-555-0000" />
+      </label>
+      <button class="btn-primary" onclick="doRegister()">Registrarse</button>
+      <p class="auth-switch">¿Ya tenés cuenta? <a onclick="showLogin()">Iniciá sesión</a></p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ APP SCREEN ═══════════════════ -->
+  <div id="app-screen" class="app-screen hidden">
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-icon">✦</span>
+        <span>MediTurnos</span>
+      </div>
+      <div class="nav-links">
+        <a class="nav-link active" onclick="showSection('turnos')">
+          <span class="nav-icon">📅</span> Mis Turnos
+        </a>
+        <a class="nav-link" onclick="showSection('nuevo-turno')">
+          <span class="nav-icon">➕</span> Nuevo Turno
+        </a>
+        <a class="nav-link" onclick="showSection('medicos')">
+          <span class="nav-icon">👨‍⚕️</span> Médicos
+        </a>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-avatar" id="user-initials">?</div>
+        <div class="user-info">
+          <span id="user-nombre"></span>
+          <span id="user-rol" class="user-rol-badge"></span>
+        </div>
+        <button class="btn-logout" onclick="doLogout()" title="Cerrar sesión">↩</button>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- SECTION: MIS TURNOS -->
+      <section id="section-turnos" class="section">
+        <div class="section-header">
+          <div>
+            <h2>Mis Turnos</h2>
+            <p class="section-sub">Historial y turnos próximos</p>
+          </div>
+          <button class="btn-primary" onclick="showSection('nuevo-turno')">+ Nuevo turno</button>
+        </div>
+        <div id="msg-turnos" class="msg-error hidden"></div>
+        <div id="turnos-list" class="cards-grid"></div>
+      </section>
+
+      <!-- SECTION: NUEVO TURNO -->
+      <section id="section-nuevo-turno" class="section hidden">
+        <div class="section-header">
+          <div>
+            <h2>Solicitar Turno</h2>
+            <p class="section-sub">Completá los datos para reservar</p>
+          </div>
+        </div>
+        <div class="form-card">
+          <div id="turno-error" class="msg-error hidden"></div>
+          <div id="turno-ok"    class="msg-ok    hidden"></div>
+          <label>Médico
+            <select id="turno-medico">
+              <option value="">— Seleccioná un médico —</option>
+            </select>
+          </label>
+          <label>Fecha
+            <input type="date" id="turno-fecha" />
+          </label>
+          <label>Hora
+            <input type="time" id="turno-hora" min="08:00" max="18:00" step="1800" />
+          </label>
+          <label>Motivo de la consulta (opcional)
+            <textarea id="turno-motivo" placeholder="Describí brevemente el motivo..."></textarea>
+          </label>
+          <button class="btn-primary" onclick="doCrearTurno()">Confirmar turno</button>
+        </div>
+      </section>
+
+      <!-- SECTION: MÉDICOS -->
+      <section id="section-medicos" class="section hidden">
+        <div class="section-header">
+          <div>
+            <h2>Médicos Disponibles</h2>
+            <p class="section-sub">Especialistas de la clínica</p>
+          </div>
+        </div>
+        <div id="medicos-list" class="cards-grid"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
